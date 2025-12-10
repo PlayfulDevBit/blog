@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer in Fayence | A Family Memoir</title>
+    <style>
+        /* --- RESET & BASICS --- */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-sand: #f4f1ea;
+            --color-stone: #e0d8c3;
+            --color-text: #2c2c2c;
+            --color-text-light: #5a5a5a;
+            --color-accent: #c17f59; /* Terracotta */
+            --font-serif: "Times New Roman", Times, serif;
+            --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-sand);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.9;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.125rem;
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .caption {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* --- SCROLLYTELLING STRUCTURE --- */
+        .scroll-container {
+            position: relative;
+        }
+
+        /* The Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            opacity: 0;
+            animation: fadeIn 2s ease-out forwards;
+        }
+
+        .hero-date {
+            font-family: var(--font-serif);
+            font-style: italic;
+            margin-top: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Sticky Image Sections */
+        .story-section {
+            position: relative;
+            /* Allow the text to scroll over the sticky image */
+            min-height: 150vh; 
+        }
+
+        .sticky-image-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .sticky-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Subtle Zoom Animation */
+            transform: scale(1);
+            transition: transform 10s ease-out;
+        }
+        
+        .story-section:hover .sticky-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Text Cards */
+        .content-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: center; /* Left or Right alignment can be varied */
+            pointer-events: none; /* Let clicks pass through to image */
+        }
+
+        .text-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            margin-top: -30vh; /* Pull content up over the image */
+            margin-bottom: 20vh;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            pointer-events: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        /* Alternate Alignments */
+        .align-right { justify-content: flex-end; padding-right: 5vw; }
+        .align-left { justify-content: flex-start; padding-left: 5vw; }
+        .align-center { justify-content: center; }
+
+        /* --- UTILS & ANIMATION --- */
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.6;
+        }
+
+        footer {
+            background: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+            font-family: var(--font-serif);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-10px) translateX(-50%);}
+            60% {transform: translateY(-5px) translateX(-50%);}
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .text-card { margin-top: -20vh; padding: 2rem; width: 85%; }
+            .align-right, .align-left { justify-content: center; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <span class="caption">Provence, France</span>
+        <h1>Summer in Fayence</h1>
+        <div class="hero-date">Returning to Roots</div>
+        <div class="scroll-indicator">↓</div>
+    </header>
+
+    <!-- SECTION 1: LE PROVENÇAL -->
+    <div class="story-section">
+        <div class="sticky-image-wrapper">
+            <!-- PLACEHOLDER FOR IMAGE 1 -->
+            <img src="fayence1.jpg" alt="Le Provençal Restaurant under the plane tree">
+        </div>
+        <div class="content-overlay align-right">
+            <div class="text-card reveal">
+                <span class="caption">The Village Square</span>
+                <h2>Place de la République</h2>
+                <p>
+                    There is a specific rhythm to life here in Fayence. It begins under the generous canopy of the ancient plane tree at <em>Le Provençal</em>.
+                </p>
+                <p>
+                    The dappled sunlight filters through the leaves, painting dancing shadows on the tables. This is where the family gathers—escaping the midday heat, listening to the cicadas, and waiting for the first carafe of water to arrive. It feels less like a visit and more like an exhalation.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: THE STAIRS -->
+    <div class="story-section">
+        <div class="sticky-image-wrapper">
+            <!-- PLACEHOLDER FOR IMAGE 2 -->
+            <img src="fayence2.jpg" alt="Man standing on stone stairs">
+        </div>
+        <div class="content-overlay align-left">
+            <div class="text-card reveal">
+                <span class="caption">Vertical Paths</span>
+                <h2>Stone & Silence</h2>
+                <p>
+                    To know Fayence is to know its incline. The village clings to the hillside, a maze of vertical history.
+                </p>
+                <p>
+                    We wander the narrow stairwells where the stone walls radiate the day's warmth long into the evening. There is a quiet strength here. Standing amidst the potted geraniums and climbing ivy, time seems to fold in on itself. This is where my family lives, tucked between the earth and the sky.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: ARCHWAY / MUSEUM -->
+    <div class="story-section">
+        <div class="sticky-image-wrapper">
+            <!-- PLACEHOLDER FOR IMAGE 3 -->
+            <img src="fayence3.jpg" alt="Musée du Four du Mitan archway">
+        </div>
+        <div class="content-overlay align-center">
+            <div class="text-card reveal">
+                <span class="caption">Hidden Corners</span>
+                <h2>Le Four du Mitan</h2>
+                <p>
+                    Every turn reveals a frame. The architecture here dictates the view, guiding the eye through archways that open up to the sharp blue of the Provençal sky.
+                </p>
+                <p>
+                    We pass the old bread oven museum, a reminder of the communal life that once thrived in these streets. The shadows are deep and cool here, offering a brief respite before we climb again toward the castle ruins.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: MARKET STALL -->
+    <div class="story-section">
+        <div class="sticky-image-wrapper">
+            <!-- PLACEHOLDER FOR IMAGE 4 -->
+            <img src="fayence4.jpg" alt="Market stall with hats and baskets">
+        </div>
+        <div class="content-overlay align-right">
+            <div class="text-card reveal">
+                <span class="caption">Market Day</span>
+                <h2>Texture & Color</h2>
+                <p>
+                    The senses come alive on the street corners. Under the bright yellow umbrella, the textures of summer are on display.
+                </p>
+                <p>
+                    Woven baskets waiting for market produce, straw hats to guard against the fierce sun, and the scent of lavender soap drifting from the shop door. It is a "Retour sur Terre"—a return to the earth, to simple materials, and to the slow, deliberate craft of the region.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: COLORFUL ALLEY -->
+    <div class="story-section">
+        <div class="sticky-image-wrapper">
+            <!-- PLACEHOLDER FOR IMAGE 5 -->
+            <img src="fayence5.jpg" alt="Narrow alley with colorful shutters">
+        </div>
+        <div class="content-overlay align-left">
+            <div class="text-card reveal">
+                <span class="caption">The Quiet Hours</span>
+                <h2>Afternoon Hues</h2>
+                <p>
+                    As the afternoon stretches on, the streets empty out for the sacred pause of the siesta. 
+                </p>
+                <p>
+                    This is when the colors sing. The pastel pinks, the faded ochres, and the vibrant teal of the shutters against the stone. Walking down these empty cobblestone alleys, listening to the echo of our own footsteps, I am reminded why we always come back.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><em>Fayence, Provence &copy; Summer 2022</em></p>
+        <p style="font-size: 0.9rem; margin-top: 1rem; color: #999;">Photos by Thierry de Provence</p>
+    </footer>
+
+    <script>
+        // INTERSECTION OBSERVER
+        // Triggers the fade-up animation for text cards when they enter the viewport
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                threshold: 0.2, // Trigger when 20% of the element is visible
+                rootMargin: "0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
